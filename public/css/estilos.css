@@ -1,0 +1,382 @@
+/* Reset y base en escala de grises */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f5f5f5;
+    color: #222222;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .contenedor {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+  }
+  
+  .principal {
+    flex: 1;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+  }
+  
+  /* Cabecera y navegación */
+  .cabecera {
+    background-color: #d9d9d9;
+    border-bottom: 1px solid #bdbdbd;
+    padding: 1rem 0;
+  }
+  
+  .cabecera-contenido {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  .logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111111;
+    text-decoration: none;
+  }
+  
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    align-items: center;
+  }
+  
+  .menu a {
+    text-decoration: none;
+    color: #333333;
+    font-size: 0.95rem;
+    padding-bottom: 2px;
+  }
+  
+  .menu a:hover {
+    color: #000000;
+  }
+  
+  .menu a.activo {
+    font-weight: 700;
+    color: #000000;
+    border-bottom: 2px solid #222222;
+  }
+  
+  /* Títulos */
+  .titulo-pagina {
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #1a1a1a;
+  }
+  
+  /* Grid de tarjetas (4 columnas en escritorio) */
+  .rejilla-camisetas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
+  
+  .tarjeta {
+    background-color: #efefef;
+    border: 1px solid #b5b5b5;
+    border-radius: 6px;
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .tarjeta-imagen {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #cccccc;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+  }
+  
+  .tarjeta-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .tarjeta-cuerpo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+  
+  .badge-oferta {
+    display: inline-block;
+    background-color: #4a4a4a;
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 0.15rem 0.55rem;
+    border-radius: 4px;
+  }
+  
+  .tarjeta-titulo {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  
+  .tarjeta-precio {
+    font-size: 0.95rem;
+    color: #333333;
+    margin-bottom: 0.4rem;
+  }
+  
+  /* Botones en escala de grises */
+  .btn {
+    display: inline-block;
+    background-color: #e6e6e6;
+    color: #1a1a1a;
+    border: 1px solid #8c8c8c;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  
+  .btn:hover {
+    background-color: #cccccc;
+  }
+  
+  .btn-bloque {
+    width: 100%;
+  }
+  
+  /* Filtro de color en estilos */
+  .barra-filtro {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .barra-filtro label {
+    font-size: 0.95rem;
+    color: #333333;
+  }
+  
+  .barra-filtro select {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #8c8c8c;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #222222;
+    font-size: 0.9rem;
+  }
+  
+  /* Ficha de detalle de camiseta */
+  .detalle-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  
+  .galeria-principal {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #cccccc;
+    border: 1px solid #bdbdbd;
+    margin-bottom: 0.85rem;
+  }
+  
+  .galeria-principal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  
+  .galeria-miniaturas {
+    display: flex;
+    gap: 0.75rem;
+  }
+  
+  .miniatura {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border: 2px solid #999999;
+    cursor: pointer;
+    opacity: 0.75;
+    transition: opacity 0.15s ease, border-color 0.15s ease;
+  }
+  
+  .miniatura:hover,
+  .miniatura.activa {
+    opacity: 1;
+    border-color: #111111;
+  }
+  
+  .detalle-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .detalle-precio {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  
+  .detalle-meta {
+    font-size: 0.95rem;
+    color: #444444;
+  }
+  
+  .detalle-meta a {
+    color: #111111;
+    font-weight: 600;
+  }
+  
+  .detalle-descripcion {
+    margin-top: 0.5rem;
+    color: #222222;
+  }
+  
+  .detalle-descripcion p {
+    margin-bottom: 0.65rem;
+  }
+  
+  .detalle-descripcion ul {
+    margin-left: 1.3rem;
+    margin-bottom: 0.65rem;
+  }
+  
+  .zona-admin {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    border: 1px dashed #8c8c8c;
+    background-color: #ececec;
+    width: 100%;
+  }
+  
+  /* Sobre nosotros */
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  
+  .sobre-texto p {
+    margin-bottom: 1rem;
+    color: #333333;
+  }
+  
+  .caja-alumno {
+    margin-top: 1.75rem;
+    padding: 1rem;
+    border: 1px dashed #999999;
+    background-color: #eeeeee;
+  }
+  
+  .caja-alumno p {
+    margin-bottom: 0.25rem;
+  }
+  
+  .sobre-imagen img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #bdbdbd;
+    display: block;
+  }
+  
+  /* Login */
+  .login-contenedor {
+    max-width: 420px;
+    margin: 1rem auto;
+  }
+  
+  .alerta-error {
+    border: 1px dashed #666666;
+    background-color: #e6e6e6;
+    color: #111111;
+    padding: 0.75rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+    font-weight: 600;
+  }
+  
+  .formulario-login {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .campo-grupo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+  
+  .campo-grupo input {
+    padding: 0.6rem;
+    border: 1px solid #8c8c8c;
+    border-radius: 4px;
+    background-color: #ffffff;
+    font-size: 1rem;
+  }
+  
+  /* Página de error */
+  .error-caja {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+  
+  .error-caja p {
+    margin-bottom: 1.5rem;
+    color: #444444;
+  }
+  
+  /* Pie de página */
+  .pie {
+    border-top: 1px solid #cccccc;
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.85rem;
+    color: #444444;
+  }
+  
+  /* Responsive móvil (< 700px) */
+  @media (max-width: 700px) {
+    .cabecera-contenido {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .rejilla-camisetas {
+      grid-template-columns: 1fr;
+    }
+  
+    .detalle-grid,
+    .sobre-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }

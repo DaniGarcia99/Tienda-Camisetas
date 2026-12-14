@@ -1,0 +1,19 @@
+<header class="cabecera">
+    <div class="contenedor cabecera-contenido">
+      <a href="/" class="logo">CamisetasShop</a>
+      <nav class="menu">
+        <a href="/" class="<%= rutaActual === '/' ? 'activo' : '' %>">Inicio</a>
+        <% estilos.forEach(est => { %>
+          <a href="/estilo/<%= est %>" class="<%= rutaActual === '/estilo/' + est ? 'activo' : '' %>">
+            <%= est.charAt(0).toUpperCase() + est.slice(1) %>
+          </a>
+        <% }) %>
+        <a href="/sobre-nosotros" class="<%= rutaActual === '/sobre-nosotros' ? 'activo' : '' %>">Sobre nosotros</a>
+        <% if (admin) { %>
+          <a href="/logout">Logout</a>
+        <% } else { %>
+          <a href="/login" class="<%= rutaActual === '/login' ? 'activo' : '' %>">Login</a>
+        <% } %>
+      </nav>
+    </div>
+  </header>

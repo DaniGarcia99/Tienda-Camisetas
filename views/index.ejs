@@ -1,0 +1,15 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="contenedor principal">
+  <section>
+    <h1 class="titulo-pagina">Camisetas en oferta</h1>
+    <div class="rejilla-camisetas">
+      <% camisetas.forEach(camiseta => { %>
+        <%- include('partials/tarjeta', { camiseta }) %>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
