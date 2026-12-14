@@ -6,6 +6,10 @@ const productos = require('./data/jsonStoreSync');
 const app = express();
 const PORT = process.env.PORT || 3000;
 
+// Credenciales del administrador
+const ADMIN_USER = 'admin';
+const ADMIN_PASS = '1234';
+
 // Configuración de motor de plantillas EJS
 app.set('view engine', 'ejs');
 app.set('views', path.join(__dirname, 'views'));
@@ -28,6 +32,17 @@ app.use((req, res, next) => {
   res.locals.rutaActual = req.path;
   next();
 });
+
+// HU15: Middleware de protección para acciones exclusivas de administrador
+function requiereAdmin(req, res, next) {
+  if (req.session && req.session.admin) {
+    return next();
+  }
+  return res.status(403).render('error', {
+    titulo: 'Acceso denegado - CamisetasShop',
+    mensaje: 'Debes iniciar sesión como administrador para realizar esta acción.'
+  });
+}
 
 // HU1: Página de inicio (camisetas en oferta)
 app.get('/', (req, res) => {
@@ -91,6 +106,45 @@ app.get('/camiseta/:id', (req, res) => {
     titulo: `${camiseta.nombre} - CamisetasShop`,
     camiseta
   });
+});
+
+// HU10: Formulario de inicio de sesión
+app.get('/login', (req, res) => {
+  if (req.session.admin) {
+    return res.redirect('/');
+  }
+  res.render('login', {
+    titulo: 'Acceso administrador - CamisetasShop',
+    error: false
+  });
+});
+
+// HU10 y HU11: Procesar inicio de sesión y avisar si fallan las credenciales
+app.post('/login', (req, res) => {
+  const { usuario, password } = req.body;
+
+  if (usuario === ADMIN_USER && password === ADMIN_PASS) {
+    req.session.admin = true;
+    return res.redirect('/');
+  }
+
+  res.status(401).render('login', {
+    titulo: 'Acceso administrador - CamisetasShop',
+    error: true
+  });
+});
+
+// HU12: Cerrar sesión de administrador
+app.get('/logout', (req, res) => {
+  req.session.destroy(() => {
+    res.redirect('/');
+  });
+});
+
+// HU13, HU14 y HU15: Eliminar camiseta (solo administrador autenticado) y volver a inicio
+app.post('/camiseta/:id/eliminar', requiereAdmin, (req, res) => {
+  productos.remove(req.params.id);
+  res.redirect('/');
 });
 
 // HU9: Ruta no encontrada (404 general)
