@@ -45,6 +45,62 @@ app.get('/sobre-nosotros', (req, res) => {
   });
 });
 
+// HU2 y HU3: Listado de camisetas por estilo con filtro opcional por color
+app.get('/estilo/:estilo', (req, res) => {
+  const estilo = req.params.estilo.toLowerCase();
+  const camisetasEstilo = productos.getByEstilo(estilo);
+
+  // HU9: Si no existen camisetas de ese estilo, mostramos error 404 claro
+  if (camisetasEstilo.length === 0) {
+    return res.status(404).render('error', {
+      titulo: 'Estilo no encontrado - CamisetasShop',
+      mensaje: `El estilo "${req.params.estilo}" no existe en nuestro catálogo.`
+    });
+  }
+
+  // HU3: Colores únicos disponibles SOLO dentro de ese estilo
+  const coloresDisponibles = Array.from(new Set(camisetasEstilo.map(c => c.color)));
+  const colorSeleccionado = req.query.color || '';
+
+  const camisetasFiltradas = colorSeleccionado
+    ? camisetasEstilo.filter(c => c.color === colorSeleccionado)
+    : camisetasEstilo;
+
+  res.render('estilo', {
+    titulo: `Estilo ${estilo} - CamisetasShop`,
+    estilo,
+    camisetas: camisetasFiltradas,
+    colores: coloresDisponibles,
+    colorSeleccionado
+  });
+});
+
+// HU4, HU5, HU6, HU7: Ficha detalle de una camiseta
+app.get('/camiseta/:id', (req, res) => {
+  const camiseta = productos.getById(req.params.id);
+
+  // HU9: Si la camiseta no existe, mostramos error 404 claro
+  if (!camiseta) {
+    return res.status(404).render('error', {
+      titulo: 'Camiseta no encontrada - CamisetasShop',
+      mensaje: 'La camiseta que buscas no existe o ha sido retirada del catálogo.'
+    });
+  }
+
+  res.render('detalle', {
+    titulo: `${camiseta.nombre} - CamisetasShop`,
+    camiseta
+  });
+});
+
+// HU9: Ruta no encontrada (404 general)
+app.use((req, res) => {
+  res.status(404).render('error', {
+    titulo: 'Página no encontrada - CamisetasShop',
+    mensaje: 'La página que intentas visitar no existe.'
+  });
+});
+
 app.listen(PORT, () => {
   console.log(`Servidor activo en http://localhost:${PORT}`);
 });

@@ -1,0 +1,54 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="contenedor principal">
+  <article class="detalle-grid">
+    <div class="detalle-galeria">
+      <div class="galeria-principal">
+        <img id="imagen-principal" src="<%= camiseta.imagenes[0] %>" alt="<%= camiseta.nombre %>">
+      </div>
+      <div class="galeria-miniaturas">
+        <% camiseta.imagenes.forEach((img, indice) => { %>
+          <img
+            src="<%= img %>"
+            alt="Vista <%= indice + 1 %> de <%= camiseta.nombre %>"
+            class="miniatura <%= indice === 0 ? 'activa' : '' %>"
+          >
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="detalle-info">
+      <h1 class="titulo-pagina" style="margin-bottom: 0;"><%= camiseta.nombre %></h1>
+
+      <% if (camiseta.oferta) { %>
+        <span class="badge-oferta">Oferta</span>
+      <% } %>
+
+      <p class="detalle-precio"><%= camiseta.precio.toFixed(2).replace('.', ',') %> €</p>
+
+      <p class="detalle-meta">
+        Talla: <%= camiseta.talla %> · Color: <%= camiseta.color %>
+      </p>
+
+      <p class="detalle-meta">
+        Estilo: <a href="/estilo/<%= camiseta.estilo %>"><%= camiseta.estilo %></a>
+      </p>
+
+      <div class="detalle-descripcion">
+        <%- camiseta.descripcion %>
+      </div>
+
+      <% if (admin) { %>
+        <div class="zona-admin">
+          <form action="/camiseta/<%= camiseta.id %>/eliminar" method="POST">
+            <button type="submit" class="btn">Eliminar camiseta</button>
+          </form>
+        </div>
+      <% } %>
+    </div>
+  </article>
+</main>
+
+<script src="/js/galeria.js"></script>
+<%- include('partials/footer') %>

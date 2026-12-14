@@ -1,0 +1,28 @@
+<%- include('partials/head') %>
+<%- include('partials/header') %>
+
+<main class="contenedor principal">
+  <section>
+    <h1 class="titulo-pagina">Estilo <%= estilo %></h1>
+
+    <form action="/estilo/<%= estilo %>" method="GET" class="barra-filtro">
+      <label for="filtro-color">Color:</label>
+      <select name="color" id="filtro-color" onchange="this.form.submit()">
+        <option value="">Todos los colores</option>
+        <% colores.forEach(c => { %>
+          <option value="<%= c %>" <%= colorSeleccionado === c ? 'selected' : '' %>>
+            <%= c.charAt(0).toUpperCase() + c.slice(1) %>
+          </option>
+        <% }) %>
+      </select>
+    </form>
+
+    <div class="rejilla-camisetas">
+      <% camisetas.forEach(camiseta => { %>
+        <%- include('partials/tarjeta', { camiseta }) %>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
